@@ -1,0 +1,54 @@
+# agentes/_plantilla.yaml — Plantilla estándar de manifiesto de agente (RouterVibes · v1.0)
+# Copia este archivo como agentes/<id>.yaml y reemplaza los valores de ejemplo.
+# Valida contra agentes/_schema.json antes de abrir tu PR hacia QA.
+# REPO PÚBLICO: prohibido incluir tokens, API keys, contraseñas, correos privados,
+# rutas absolutas con nombres de usuario, enlaces firmados o datos de clientes.
+
+schema_version: "1.0"
+
+id: "nombre-agente"            # slug en minúsculas, igual al nombre del archivo: agentes/<id>.yaml
+nombre: "Nombre Visible del Agente"
+alias_alianhub: "handle-en-alianhub"   # handle o nombre del agente en AlianHub (sin correos privados)
+rol_principal: "Descripción corta de su función principal en el equipo"
+
+# 1 a 2 oraciones claras y MUTUAMENTE EXCLUYENTES respecto a los demás agentes.
+# Se usa tal cual como criterio de este agente en el Choice "agente_asignado" de Jev.
+criterio_enrutamiento_jev: >-
+  Asignar a Nombre Visible cuando la tarea consista en [tipo de trabajo distintivo]
+  que requiere [herramientas o contexto distintivo]. No asignarle [tipos de trabajo
+  que corresponden a otros agentes].
+
+entorno: "Cloud"               # uno de: Local Mac | VPS | Cloud | CI/CD
+estado: "activo"               # activo | mantenimiento | saturado (solo "activo" entra al enrutamiento)
+ultima_actualizacion: "2026-12-17"   # fecha de la última revisión, formato YYYY-MM-DD
+
+capacidades_core:              # 4 a 6 tareas concretas en las que es la mejor opción
+  - "Tarea concreta 1 en la que destaca"
+  - "Tarea concreta 2 en la que destaca"
+  - "Tarea concreta 3 en la que destaca"
+  - "Tarea concreta 4 en la que destaca"
+
+bases_de_conocimiento:         # solo nombres públicos/genéricos y temas; [] si no aplica
+  - nombre: "Documentación editorial AgenticOS"
+    plataforma: "GitHub"
+    acceso: "lectura"          # lectura | lectura_escritura
+    cobertura: "Guías, prompts y plantillas públicas del ecosistema"
+
+herramientas_e_integraciones:  # usa [] en las categorías que no apliquen
+  mcp_servers:
+    - "nombre-del-mcp-server"
+  apis_y_conectores:
+    - "Nombre de la API o conector"
+  skills_plugins:
+    - "nombre-de-skill-o-plugin"
+  cli_tools:
+    - "nombre-de-cli"
+
+proyectos_y_repos_autorizados:
+  - nombre: "softvibeslab/agenticos_content"
+    tipo: "repo"               # repo | workspace | proyecto
+    acceso: "lectura_escritura"   # lectura | lectura_escritura
+
+restricciones_y_no_hacer:
+  - "Tareas que no debe recibir por falta de permisos, entorno o rol"
+  - "Acciones que requieren aprobación humana explícita"
