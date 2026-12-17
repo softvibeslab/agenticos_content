@@ -11,14 +11,15 @@ Lee primero `README.md`, `semilla-taller.md` y `escenarios-mirofish.md` de esta 
    - `semilla-taller.md` de esta rama.
    - `oferta-privada.md`: las cifras de la oferta. **No está en el repo** porque es público; se te entrega aparte.
      Si no lo tienes, avisa y no lo inventes.
-3. **Crea el Escenario A** en MiroFish con el material y el requisito de predicción de `escenarios-mirofish.md`
-   (18 agentes, 10 rondas).
-4. **Antes de simular, avisa** el costo estimado de la corrida y el modelo que se usará. Si pasa de USD 3, no corras
-   y espera la respuesta.
-5. **Corre el Escenario A.** El Escenario B solo si el A salió bien y el costo total sigue dentro de USD 3.
+3. **Crea primero el Escenario C** (embajadores difundiendo el taller público) en MiroFish, con `semilla-taller.md`,
+   `embajadores.json`, `compradores.md`, `oferta-privada.md` y el requisito de predicción de `escenarios-mirofish.md`.
+   Es el que más le interesa al equipo.
+4. **Antes de simular, revisa el saldo de la llave de IA y avisa** el costo estimado y el modelo que se usará.
+   Tope total: USD 3. Si la corrida pasa de USD 3 o el saldo no alcanza, no corras y avisa.
+5. **Corre el Escenario C.** El Escenario A solo si el C salió bien y el costo total sigue dentro de USD 3.
 6. **Guarda el reporte** en esta carpeta como `resultados-mirofish.md`, en esta misma rama
    (`experimento/mirofish-taller`). Antes de subirlo, quita cualquier cifra de comisión o precio
-   (cámbiala por [COMISIÓN] o [PRECIO]), porque el repo es público. Compara contra `resultados-simulacion-agentes.md`.
+   (cámbiala por [COMISIÓN] o [PRECIO]), porque el repo es público. Compara contra `modelo/resultados-difusion.json` (asistentes por fecha) y `resultados-simulacion-agentes.md`.
 7. **Avisa al terminar** por el canal de coordinación del equipo, con un resumen de 5 líneas y el costo real.
 
 ## Lo que no se hace
