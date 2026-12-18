@@ -1,0 +1,207 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/softvibeslab/agenticos_content/agentes/_schema.json",
+  "title": "Manifiesto de agente AgenticOS (RouterVibes v1.0)",
+  "description": "Esquema estricto para validar agentes/<id>.yaml. Repo público: nunca incluir secretos ni datos sensibles.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "nombre",
+    "alias_alianhub",
+    "rol_principal",
+    "criterio_enrutamiento_jev",
+    "entorno",
+    "estado",
+    "ultima_actualizacion",
+    "capacidades_core",
+    "bases_de_conocimiento",
+    "herramientas_e_integraciones",
+    "proyectos_y_repos_autorizados",
+    "restricciones_y_no_hacer"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "minLength": 2,
+      "maxLength": 40
+    },
+    "nombre": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80
+    },
+    "alias_alianhub": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "not": {
+        "pattern": "@"
+      }
+    },
+    "rol_principal": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 300
+    },
+    "criterio_enrutamiento_jev": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 600
+    },
+    "entorno": {
+      "type": "string",
+      "enum": [
+        "Local Mac",
+        "VPS",
+        "Cloud",
+        "CI/CD"
+      ]
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "activo",
+        "mantenimiento",
+        "saturado"
+      ]
+    },
+    "ultima_actualizacion": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "capacidades_core": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 200
+      }
+    },
+    "bases_de_conocimiento": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nombre",
+          "plataforma",
+          "acceso",
+          "cobertura"
+        ],
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "plataforma": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "acceso": {
+            "type": "string",
+            "enum": [
+              "lectura",
+              "lectura_escritura"
+            ]
+          },
+          "cobertura": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 300
+          }
+        }
+      }
+    },
+    "herramientas_e_integraciones": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mcp_servers",
+        "apis_y_conectores",
+        "skills_plugins",
+        "cli_tools"
+      ],
+      "properties": {
+        "mcp_servers": {
+          "$ref": "#/definitions/listaHerramientas"
+        },
+        "apis_y_conectores": {
+          "$ref": "#/definitions/listaHerramientas"
+        },
+        "skills_plugins": {
+          "$ref": "#/definitions/listaHerramientas"
+        },
+        "cli_tools": {
+          "$ref": "#/definitions/listaHerramientas"
+        }
+      }
+    },
+    "proyectos_y_repos_autorizados": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nombre",
+          "tipo",
+          "acceso"
+        ],
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "repo",
+              "workspace",
+              "proyecto"
+            ]
+          },
+          "acceso": {
+            "type": "string",
+            "enum": [
+              "lectura",
+              "lectura_escritura"
+            ]
+          }
+        }
+      }
+    },
+    "restricciones_y_no_hacer": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 300
+      }
+    }
+  },
+  "definitions": {
+    "listaHerramientas": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      }
+    }
+  }
+}
